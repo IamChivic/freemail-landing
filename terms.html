@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Freemail terms of service (v2): the detailed terms: your account, acceptable use, limits and quotas, custom domains, and exactly what we collect and why." />
+    <meta name="referrer" content="no-referrer" />
+    <title>Terms of Service: Freemail</title>
+    
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fdf8ee; --surface: #ffffff; --text: #132433; --dim: #5a6b7a;
+        --border: #e8dfd0; --accent: #e4572e; --accent-hover: #c94a26;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0f1a24; --surface: #182a3a; --text: #fdf8ee; --dim: #9ab0c2;
+          --border: #2a4258; --accent: #ff6b42; --accent-hover: #ff7f5e;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg); color: var(--text); line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+      .serif { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+      header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; }
+      .wordmark { display: inline-flex; align-items: center; gap: 10px;  font-size: 28px; color: var(--text); text-decoration: none; }
+      .wordmark-logo { width: 32px; height: 32px; flex: none; }
+      .wordmark .dot { color: var(--accent); }
+      nav.site { display: flex; align-items: center; gap: 18px; font-size: 15px; }
+      nav.site a { color: var(--dim); text-decoration: none; font-weight: 600; }
+      nav.site a:hover { color: var(--accent); }
+      h1 { font-size: clamp(32px, 6vw, 44px); margin: 26px 0 4px; letter-spacing: -0.01em; }
+      .version { color: var(--dim); font-size: 14px; margin: 0 0 30px; }
+      h2 { font-size: 20px; margin: 34px 0 8px; }
+      h3 { font-size: 17px; margin: 20px 0 6px; }
+      p, li { font-size: 16px; color: var(--text); }
+      p.dim, li { color: var(--dim); }
+      p strong, li strong { color: var(--text); }
+      ul { padding-left: 22px; }
+      li { margin: 6px 0; }
+      table.collect { width: 100%; border-collapse: collapse; margin: 12px 0 4px; font-size: 15px; }
+      table.collect th, table.collect td { text-align: left; vertical-align: top; padding: 9px 10px; border: 1px solid var(--border); }
+      table.collect th { color: var(--text); background: var(--surface); }
+      table.collect td { color: var(--dim); }
+      table.collect td strong { color: var(--text); }
+      footer.site {
+        border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 0 40px;
+        color: var(--dim); font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px 26px;
+        align-items: center; justify-content: space-between;
+      }
+      footer.site .links { display: flex; gap: 22px; flex-wrap: wrap; }
+      footer.site a { color: var(--dim); text-decoration: none; font-weight: 600; }
+      footer.site a:hover { color: var(--accent); }
+    </style>
+      <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <a class="wordmark serif" href="index.html"><img class="wordmark-logo" src="logo.svg" alt="" width="32" height="32" />Freemail<span class="dot">.</span></a>
+        <nav class="site" aria-label="Site">
+          <a href="goals.html">Our Goals</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="https://mail.freemail.ng/">Sign in</a>
+        </nav>
+      </header>
+
+      <main>
+        <h1 class="serif">Terms of Service</h1>
+        <p class="version">Version 2 &middot; Effective 4 November 2026 &middot; Plain language, in detail. By creating or using a Freemail account you agree to these terms and to the <a href="privacy.html">Privacy Policy</a>. Material changes will be announced in the app before they take effect.</p>
+
+        <h2>1. What Freemail is</h2>
+        <p class="dim">Freemail is an email service: mailboxes, contacts, tasks and notes, operated by the Freemail team on infrastructure we run ourselves. Freemail is built for privacy: no ads, no tracking, and no reading your mail. What we are building towards, in full, is on our <a href="goals.html">Our Goals</a> page.</p>
+
+        <h2>2. Your account</h2>
+        <ul>
+          <li><strong>Who can have one.</strong> You must be old enough to form a binding agreement where you live, and the information you give us at sign-up must be true.</li>
+          <li><strong>Your responsibility.</strong> You are responsible for everything done through your account, and for keeping your password, and your recovery key, if you save one, secret. Tell us promptly if you believe your account has been compromised.</li>
+          <li><strong>One identity, honestly held.</strong> Don&rsquo;t impersonate someone else, and don&rsquo;t register an address meant to deceive, for example a role, brand or organisation name that isn&rsquo;t yours to claim.</li>
+          <li><strong>Protect it.</strong> Turning on two-factor sign-in is strongly recommended. Some access requires it: IMAP &amp; SMTP app passwords, for example, only work when two-factor is on.</li>
+          <li><strong>Recovery is yours.</strong> If you lose your password and your recovery key, we may not be able to restore access. That is the deliberate price of not keeping a back door into your account.</li>
+        </ul>
+
+        <h2>3. What the service includes</h2>
+        <ul>
+          <li>Webmail plus contacts, tasks and notes on the same account.</li>
+          <li>IMAP &amp; SMTP access with app passwords, so you can use Freemail in your own mail apps and send from them.</li>
+          <li>SMTP submission (port 587, STARTTLS, app password, two-factor required) for your own apps and websites, including transactional mail such as receipts, password resets and notifications, sent from a mailbox on your account or your custom domain, within the limits in section 5.</li>
+          <li>Aliases and groups on your account, within the limits in section 5.</li>
+          <li>Custom domains: link a domain you own and run mailboxes on it (section 7).</li>
+          <li>Automated protection on every account: spam scoring, sender authentication checks (SPF, DKIM, DMARC) and link-safety checks.</li>
+        </ul>
+
+        <h2>4. Acceptable use</h2>
+        <ul>
+          <li><strong>No spam.</strong> Don&rsquo;t send unsolicited bulk mail, and don&rsquo;t advertise to people who didn&rsquo;t ask. There is no &ldquo;cold outreach&rdquo; exception.</li>
+          <li><strong>No abuse.</strong> No phishing, malware, fraud, impersonation for gain, harassment, threats, or anything unlawful. Don&rsquo;t use Freemail to attack, probe or disrupt other systems.</li>
+          <li><strong>No faking system mail.</strong> Don&rsquo;t forge headers, spoof senders, or send anything designed to look like a Freemail system message.</li>
+          <li><strong>Respect other people&rsquo;s data.</strong> Don&rsquo;t collect, harvest or publish other people&rsquo;s personal information without their consent.</li>
+          <li><strong>Automated enforcement.</strong> Protection systems watch sending and sign-in behaviour continuously. Accounts that trip them can be throttled, blocked from sending, or suspended, in serious cases (spam, phishing, fraud) immediately and without notice. If we got it wrong, write to us and a human will look; an appeal that succeeds restores the account.</li>
+        </ul>
+
+        <h2>5. Limits and quotas</h2>
+        <p class="dim">These limits exist to keep Freemail mail trusted by the rest of the internet. They apply to mail sent to outside addresses; mail between Freemail addresses is unlimited.</p>
+        <ul>
+          <li><strong>Sending:</strong> 30 messages per hour, 500 per day, 2,000 per week and 5,000 per month, on rolling windows.</li>
+          <li><strong>Storage:</strong> 500&nbsp;MB per account by default.</li>
+          <li><strong>Per owner:</strong> up to 5 linked custom domains, 2 aliases and 3 groups, unless your account&rsquo;s plan or an admin setting says otherwise. Mailboxes on a domain you own are unlimited.</li>
+          <li>Limits may differ for new accounts while reputation is being established, and we may adjust limits to protect deliverability. Material reductions will be announced in the app.</li>
+        </ul>
+
+        <h2>6. What we collect, and what we never collect</h2>
+        <p class="dim">This is the short, complete list. The <a href="privacy.html">Privacy Policy</a> is the detailed version and controls if the two ever differ.</p>
+        <table class="collect">
+          <tr><th style="width:34%">What we collect</th><th>Why, and for how long</th></tr>
+          <tr><td><strong>Account data</strong></td><td>Your name, email address, a securely hashed password (never plain text), your settings, and, if you turn them on, your two-factor secret and recovery material, stored encrypted. Kept while your account exists.</td></tr>
+          <tr><td><strong>Your content</strong></td><td>Your messages and attachments, contacts, tasks, notes, signatures, filters and folders, the things the service exists to hold for you. Message bodies and attachments are encrypted on our servers. Kept until you delete them; Trash and Spam purge automatically after 7 days by default.</td></tr>
+          <tr><td><strong>Security &amp; activity records</strong></td><td>Sign-in attempts, session records, the IP address a request arrives from, and an audit log of account activity (sends, deliveries, settings changes). These exist to stop abuse and to let you review your own account&rsquo;s history. Kept 90 days by default, then deleted.</td></tr>
+          <tr><td><strong>Delivery &amp; protection records</strong></td><td>Bounce records, spam and abuse scores, and link-safety results produced by our automated systems when mail is sent or received. Used only to deliver and protect mail.</td></tr>
+          <tr><td><strong>Domain data</strong></td><td>For a domain you link: the domain, its settings, and the DNS records we generate or check for you. Your DNS stays at your registrar, under your control.</td></tr>
+          <tr><td><strong>What you send us</strong></td><td>If you write to us (for example an abuse report or a support question), we keep that correspondence so we can answer and act on it.</td></tr>
+        </table>
+        <h3>What we never collect or do</h3>
+        <ul>
+          <li>No advertising identifiers, no ad networks, and no third-party analytics or trackers, in the app or on this website.</li>
+          <li>No selling, renting or sharing your data with marketers or data brokers. Ever.</li>
+          <li>No reading your mail by a human, and no using message content for advertising, profiling or training models.</li>
+          <li>No location tracking beyond the IP address a connection arrives from, which is used only for security and rate limiting.</li>
+        </ul>
+        <p class="dim">Email only works by talking to other mail servers: when you send to an outside address, that message goes to the recipient&rsquo;s provider, as with any email service. Beyond that necessary delivery, your data stays on infrastructure we operate. If the law ever compels disclosure, we would have to comply, that has not happened to date.</p>
+
+        <h2>7. Custom domains</h2>
+        <ul>
+          <li>You confirm you own the domain, or are authorised to manage its mail, before you link it.</li>
+          <li>You are responsible for publishing and maintaining the domain&rsquo;s DNS records; we generate them for you and check them, but they live at your registrar.</li>
+          <li>These terms apply to every mailbox, alias and group on a domain you link, and you are responsible for the people you create mailboxes for.</li>
+          <li>Unlinking a domain stops its mail here. Mail already delivered stays in its mailboxes until deleted.</li>
+        </ul>
+
+        <h2>8. Your mail and your content</h2>
+        <p class="dim">Your messages and content are yours. You grant us only the limited right to store, copy and transmit them as needed to run the service for you, delivering mail, showing it back to you, backing it up, and scanning it automatically for spam and dangerous links. We do not read your mail, sell it, or use it for advertising. Automated systems process mail for delivery, spam scoring and link-safety checks; that machine processing is part of how the service works, and it is described in the <a href="privacy.html">Privacy Policy</a>.</p>
+
+        <h2>9. Availability and backups</h2>
+        <p class="dim">We work to keep Freemail up and your mail safe, including encrypted daily backups kept on a rolling basis, but the service is provided <strong>&ldquo;as is&rdquo;</strong>, without a guarantee of uninterrupted availability or a promise that no message will ever be lost. A deleted message may persist in an encrypted backup until that backup rotates out. Keep your own copies of anything irreplaceable.</p>
+
+        <h2>10. Suspension and closure</h2>
+        <ul>
+          <li>You can stop using Freemail at any time.</li>
+          <li>We may throttle, suspend or close accounts that break these terms. For spam, phishing, fraud or other abuse, that can be immediate.</li>
+          <li>Where it&rsquo;s reasonable, we&rsquo;ll tell you why, and you can appeal by writing to us; a human reviews appeals.</li>
+          <li>On closure, your data is deleted in the ordinary course, subject to the retention periods in section 6 and any legal duty to keep a record.</li>
+        </ul>
+
+        <h2>11. Liability</h2>
+        <p class="dim">To the extent the law allows, Freemail is not liable for indirect or consequential losses arising from use of the service, including loss of messages or business, and our total liability is limited to the amount you paid us in the twelve months before the claim (which, while Freemail is free, is zero). Nothing in these terms limits liability that cannot lawfully be limited.</p>
+
+        <h2>12. Changes to these terms</h2>
+        <p class="dim">If these terms change in a way that matters, we&rsquo;ll announce it in the app before the change takes effect and update the version and date on this page. Continuing to use Freemail after a change takes effect means you accept it. If you don&rsquo;t accept a change, you can stop using the service and close your account.</p>
+
+        <h2>13. Contact</h2>
+        <p class="dim">Questions about these terms, privacy requests (a copy of your data, a correction, deletion), and abuse reports: <a href="mailto:abuse@freemail.ng">abuse@freemail.ng</a>. See also our <a href="privacy.html">Privacy Policy</a> and <a href="goals.html">Our Goals</a>.</p>
+      </main>
+
+      <footer class="site">
+        <span>&copy; 2026 Freemail</span>
+        <span class="links">
+          <a href="index.html">Home</a>
+          <a href="goals.html">Our Goals</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <span>Report abuse: <a href="mailto:abuse@freemail.ng">abuse@freemail.ng</a></span>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

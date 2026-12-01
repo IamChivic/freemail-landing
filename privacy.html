@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Freemail privacy policy (v2): exactly what we collect, what automated systems do with mail, how your mail is encrypted, how long things are kept, and what we never do." />
+    <meta name="referrer" content="no-referrer" />
+    <title>Privacy Policy: Freemail</title>
+    
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fdf8ee; --surface: #ffffff; --text: #132433; --dim: #5a6b7a;
+        --border: #e8dfd0; --accent: #e4572e; --accent-hover: #c94a26;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0f1a24; --surface: #182a3a; --text: #fdf8ee; --dim: #9ab0c2;
+          --border: #2a4258; --accent: #ff6b42; --accent-hover: #ff7f5e;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg); color: var(--text); line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+      .serif { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+      header.site { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+      .wordmark { display: inline-flex; align-items: center; gap: 10px;  font-size: 28px; color: var(--text); text-decoration: none; }
+      .wordmark-logo { width: 32px; height: 32px; flex: none; }
+      .wordmark .dot { color: var(--accent); }
+      nav.site a { color: var(--dim); text-decoration: none; font-weight: 600; font-size: 15px; }
+      nav.site a:hover { color: var(--accent); }
+      h1 { font-size: clamp(32px, 6vw, 44px); margin: 26px 0 4px; letter-spacing: -0.01em; }
+      .version { color: var(--dim); font-size: 14px; margin: 0 0 30px; }
+      h2 { font-size: 20px; margin: 30px 0 8px; }
+      p, li { font-size: 16px; color: var(--text); }
+      p.dim, li { color: var(--dim); }
+      p strong, li strong { color: var(--text); }
+      ul { padding-left: 22px; }
+      li { margin: 6px 0; }
+      footer.site {
+        border-top: 1px solid var(--border); margin-top: 48px; padding: 24px 0 40px;
+        color: var(--dim); font-size: 14px; display: flex; flex-wrap: wrap; gap: 10px 26px;
+        align-items: center; justify-content: space-between;
+      }
+      footer.site .links { display: flex; gap: 22px; flex-wrap: wrap; }
+      footer.site a { color: var(--dim); text-decoration: none; font-weight: 600; }
+      footer.site a:hover { color: var(--accent); }
+    </style>
+      <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <a class="wordmark serif" href="index.html"><img class="wordmark-logo" src="logo.svg" alt="" width="32" height="32" />Freemail<span class="dot">.</span></a>
+        <nav class="site" aria-label="Site" style="display:flex;gap:18px;"><a href="goals.html">Our Goals</a><a href="terms.html">Terms</a><a href="https://mail.freemail.ng/">Sign in</a></nav>
+      </header>
+
+      <main>
+        <h1 class="serif">Privacy Policy</h1>
+        <p class="version">Version 2 &middot; Effective 4 November 2026 &middot; The short version: your mail lives on our servers so we can deliver it, automated systems keep it safe, and that is all it is used for. No ads, no analytics, no selling data. There is nothing here to sell it to. The agreement side of this is in our <a href="terms.html">Terms</a>; what we are building towards is on <a href="goals.html">Our Goals</a>.</p>
+
+        <h2>What we collect and store</h2>
+        <ul>
+          <li><strong>Your account:</strong> your name, your email address, a securely hashed password (we never store it in plain text), and your settings, plus your two-factor secret and recovery material if you turn those on, stored encrypted.</li>
+          <li><strong>Your content:</strong> your messages and attachments, contacts, tasks, notes, signatures, filters and folders, the things the service exists to hold for you.</li>
+          <li><strong>Security records:</strong> sign-in attempts, session records and an audit log of account activity (for example sends, deliveries and settings changes). These exist to stop abuse and to let you review your own account&rsquo;s history.</li>
+          <li><strong>Delivery &amp; protection records:</strong> bounce records, spam and abuse scores, and link-safety results produced automatically when mail is sent or received.</li>
+          <li><strong>Connection data:</strong> the IP address a request arrives from, used for rate limiting and abuse prevention, not for location tracking or advertising.</li>
+          <li><strong>Domain data:</strong> if you link a domain, the domain, its settings, and the DNS records we generate or check for you.</li>
+          <li><strong>What you send us:</strong> if you write to us, we keep that correspondence so we can answer and act on it.</li>
+        </ul>
+
+        <h2>How your mail is protected on our servers</h2>
+        <ul>
+          <li><strong>Encrypted at rest:</strong> message bodies and attachments are encrypted on our servers with a key unique to your account; secrets such as two-factor keys are encrypted too. Subjects and routing metadata stay readable to the system so search, folders and delivery can work, we say this plainly rather than pretend otherwise.</li>
+          <li><strong>Encrypted backups:</strong> daily backups are encrypted before they are stored, on a rolling basis.</li>
+          <li><strong>Encrypted in transit:</strong> the web app is HTTPS-only, mail is sent and received over TLS wherever the other server supports it, and our published MTA-STS policy requires TLS from senders that honour it.</li>
+          <li><strong>Where it lives:</strong> Freemail mail is stored on production servers we operate in Europe. Letting you choose your data&rsquo;s home region is one of our <a href="goals.html">goals</a>. We will only claim it when it is real.</li>
+        </ul>
+
+        <h2>Cookies and tracking</h2>
+        <p class="dim">There are no advertising or analytics cookies and no third-party trackers, in the app or on this website. The app uses only the essential storage it needs to keep you signed in and remember your settings on your own device.</p>
+
+        <h2>What automated systems do with mail</h2>
+        <p class="dim">Incoming and outgoing mail is processed automatically: spam scoring, authentication checks (SPF, DKIM, DMARC), link-safety analysis, and bounce and abuse detection. This is machine processing to deliver and protect mail. <strong>No human reads your messages</strong>, and message content is never used for advertising or profiling.</p>
+
+        <h2>What we never do</h2>
+        <ul>
+          <li>No advertising, and no ad networks.</li>
+          <li>No third-party analytics or trackers, in the app, and on this website.</li>
+          <li>No selling, renting or sharing your data with marketers. Ever.</li>
+          <li>No reading your mail to build a profile of you.</li>
+        </ul>
+
+        <h2>Who else sees data</h2>
+        <p class="dim">Email only works by talking to other mail servers: when you send to an outside address, that message goes to the recipient&rsquo;s provider, as with any email service. Beyond that necessary delivery, your data stays on infrastructure we operate. If the law ever compels disclosure, we would have to comply, that has not happened to date.</p>
+
+        <h2>How long things are kept</h2>
+        <ul>
+          <li>Mail you delete is gone for good once you empty it; messages in Trash and Spam are automatically purged after a short retention window (7 days by default).</li>
+          <li>Security and audit records are kept for a limited period (90 days by default) and then deleted.</li>
+          <li>Backups of the whole service are kept on a rolling basis so we can recover from failures; a deleted message may persist in a backup until that backup rotates out.</li>
+        </ul>
+
+        <h2>Your choices</h2>
+        <ul>
+          <li>Everything in your account is visible to you in the app; your security history is under Account &rarr; Security.</li>
+          <li>You can change your password, manage sessions and devices, and turn two-factor on or off at any time.</li>
+          <li>For anything else about your data (a copy, a correction, deletion), write to us at the address below and we&rsquo;ll handle it.</li>
+        </ul>
+
+        <h2>Changes</h2>
+        <p class="dim">If this policy changes in a way that matters, we&rsquo;ll announce it in the app and update the version on this page.</p>
+
+        <h2>Contact</h2>
+        <p class="dim">Privacy questions and abuse reports: <a href="mailto:abuse@freemail.ng">abuse@freemail.ng</a>.</p>
+      </main>
+
+      <footer class="site">
+        <span>&copy; 2026 Freemail</span>
+        <span class="links">
+          <a href="index.html">Home</a>
+          <a href="goals.html">Our Goals</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <span>Report abuse: <a href="mailto:abuse@freemail.ng">abuse@freemail.ng</a></span>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>

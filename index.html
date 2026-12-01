@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Freemail is private email with contacts, tasks and notes. We do not log your IP address and we do not track who you are or where you are. No ads, no tracking, no reading your mail." />
+    <meta name="referrer" content="no-referrer" />
+    <title>Freemail: Private email, no IP logs, no tracking</title>
+    
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fdf8ee;
+        --surface: #ffffff;
+        --surface-2: #fff6e6;
+        --text: #132433;
+        --dim: #5a6b7a;
+        --border: #e8dfd0;
+        --accent: #e4572e;
+        --accent-hover: #c94a26;
+        --accent-soft: #fdeee8;
+        --teal: #1b7a6b;
+        --teal-soft: #e6f4f1;
+        --pop-peach: #ffe3d3; --pop-peach-ink: #c94a26;
+        --pop-pink: #ffdfea; --pop-pink-ink: #c2437e;
+        --pop-sky: #dcefff; --pop-sky-ink: #2b6cb0;
+        --pop-lilac: #e9e2ff; --pop-lilac-ink: #6b46c1;
+        --pop-butter: #ffefc2; --pop-butter-ink: #975a16;
+        --pop-mint: #d9f2e6; --pop-mint-ink: #1b7a6b;
+        --pop-aqua: #d3f2ef; --pop-aqua-ink: #0e7490;
+        --pop-cream: #fff0d9; --pop-cream-ink: #b7791f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0f1a24;
+          --surface: #182a3a;
+          --surface-2: #1e3448;
+          --text: #fdf8ee;
+          --dim: #9ab0c2;
+          --border: #2a4258;
+          --accent: #ff6b42;
+          --accent-hover: #ff7f5e;
+          --accent-soft: #3a231a;
+          --teal: #2ec4a6;
+          --teal-soft: #14332e;
+          --pop-peach: #4a2c20; --pop-peach-ink: #ffb59d;
+          --pop-pink: #472534; --pop-pink-ink: #ffa8c5;
+          --pop-sky: #22384f; --pop-sky-ink: #9ecfff;
+          --pop-lilac: #352c55; --pop-lilac-ink: #c4b5fd;
+          --pop-butter: #453a1a; --pop-butter-ink: #ffd97a;
+          --pop-mint: #1d3d31; --pop-mint-ink: #7fe3bd;
+          --pop-aqua: #1c383c; --pop-aqua-ink: #7dd3e8;
+          --pop-cream: #40331d; --pop-cream-ink: #ffcf87;
+        }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; }
+      body {
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+      .serif { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+      a { color: var(--accent); }
+
+      header.site {
+        display: flex; align-items: center; justify-content: space-between;
+        gap: 16px; padding: 20px 0;
+      }
+      .wordmark { display: inline-flex; align-items: center; gap: 10px;  font-size: 28px; letter-spacing: -0.01em; color: var(--text); text-decoration: none; }
+      .wordmark-logo { width: 32px; height: 32px; flex: none; }
+      .wordmark .dot { color: var(--accent); }
+      nav.site { display: flex; align-items: center; gap: 18px; font-size: 15px; }
+      nav.site a { color: var(--dim); text-decoration: none; font-weight: 600; }
+      nav.site a:hover { color: var(--text); }
+      nav.site a.signin {
+        color: var(--text); border: 1px solid var(--border); background: var(--surface);
+        padding: 8px 16px; border-radius: 999px;
+      }
+      nav.site a.signin:hover { border-color: var(--accent); color: var(--accent); }
+      @media (max-width: 560px) { nav.site a.navlink { display: none; } }
+
+      .hero { text-align: center; padding: 56px 0 40px; }
+      .hero h1 { font-size: clamp(44px, 9vw, 76px); line-height: 1.04; margin: 0 0 14px; letter-spacing: -0.015em; }
+      .hero h1 .accent { color: var(--accent); }
+      .hero p.lede { font-size: clamp(18px, 3.4vw, 23px); color: var(--dim); max-width: 640px; margin: 0 auto 30px; }
+      .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+      .btn {
+        display: inline-block; text-decoration: none; font-weight: 700; font-size: 17px;
+        padding: 14px 28px; border-radius: 14px; transition: background 0.15s ease;
+      }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-primary:hover { background: var(--accent-hover); color: #fff; }
+      .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+      .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+      .hero .fineprint { margin-top: 16px; font-size: 14px; color: var(--dim); }
+
+      section { padding: 44px 0; }
+      h2.section-title { font-size: clamp(28px, 5vw, 38px); margin: 0 0 8px; letter-spacing: -0.01em; }
+      p.section-sub { color: var(--dim); font-size: 17px; margin: 0 0 30px; max-width: 620px; }
+
+      .cute-tag {
+        display: inline-block; background: var(--pop-butter); color: var(--pop-butter-ink);
+        font-size: 13px; font-weight: 800; letter-spacing: 0.02em;
+        padding: 5px 14px; border-radius: 999px; transform: rotate(-2deg); margin-bottom: 14px;
+      }
+      .squiggle { position: relative; white-space: nowrap; }
+      .squiggle svg { position: absolute; left: 0; right: 0; bottom: -8px; width: 100%; height: 8px; color: var(--accent); }
+      #features {
+        background-image: radial-gradient(var(--border) 1.6px, transparent 1.6px);
+        background-size: 22px 22px; border-radius: 28px; padding-left: 18px; padding-right: 18px;
+      }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
+      .card {
+        background: var(--surface); border: 2px solid var(--border); border-radius: 26px; padding: 22px;
+        box-shadow: 0 3px 0 var(--border);
+        transition: transform 0.18s ease, box-shadow 0.18s ease;
+      }
+      .card:nth-child(odd) { transform: rotate(-0.6deg); }
+      .card:nth-child(even) { transform: rotate(0.6deg); }
+      .card:hover {
+        transform: rotate(0deg) translateY(-5px);
+        box-shadow: 0 14px 26px rgba(19, 36, 51, 0.10), 0 3px 0 var(--border);
+      }
+      .card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+      .card .icon {
+        width: 54px; height: 54px; border-radius: 19px; flex: none;
+        display: flex; align-items: center; justify-content: center;
+        transform: rotate(-4deg); transition: transform 0.18s ease;
+      }
+      .card:hover .icon { transform: rotate(4deg) scale(1.07); }
+      .card .pill {
+        font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px;
+        transform: rotate(2deg); white-space: nowrap;
+      }
+      .b-peach { background: var(--pop-peach); color: var(--pop-peach-ink); }
+      .b-pink { background: var(--pop-pink); color: var(--pop-pink-ink); }
+      .b-sky { background: var(--pop-sky); color: var(--pop-sky-ink); }
+      .b-lilac { background: var(--pop-lilac); color: var(--pop-lilac-ink); }
+      .b-butter { background: var(--pop-butter); color: var(--pop-butter-ink); }
+      .b-mint { background: var(--pop-mint); color: var(--pop-mint-ink); }
+      .b-aqua { background: var(--pop-aqua); color: var(--pop-aqua-ink); }
+      .b-cream { background: var(--pop-cream); color: var(--pop-cream-ink); }
+      .card h3 { margin: 0 0 6px; font-size: 18px; }
+      .card p { margin: 0; color: var(--dim); font-size: 15px; }
+      @media (prefers-reduced-motion: reduce) {
+        .card, .card .icon, .cute-tag, .card .pill { transition: none; transform: none; }
+        .card:hover { transform: none; }
+      }
+
+      .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; counter-reset: step; }
+      .step { background: var(--surface-2); border-radius: 16px; padding: 22px; }
+      .step .num {
+        font-family: Georgia, "Times New Roman", serif; font-size: 30px; color: var(--accent); line-height: 1;
+      }
+      .step h3 { margin: 10px 0 6px; font-size: 17px; }
+      .step p { margin: 0; color: var(--dim); font-size: 15px; }
+
+      .trust { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 34px; }
+      .trust ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px 28px; }
+      .trust li { display: flex; gap: 12px; align-items: flex-start; font-size: 16px; }
+      .trust li .tick { color: var(--teal); flex: none; margin-top: 2px; }
+      .trust li span { color: var(--dim); }
+      .trust li strong { color: var(--text); display: block; }
+
+      .smtp-panel {
+        background: var(--surface); border: 2px solid var(--border); border-radius: 26px;
+        padding: 30px 34px; box-shadow: 0 3px 0 var(--border);
+      }
+      .smtp-panel h2 { margin-top: 0; }
+      .smtp-grid { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 6px; }
+      .smtp-chip {
+        background: var(--surface-2); border: 1.5px dashed var(--border); border-radius: 14px;
+        padding: 9px 14px; font-size: 14px; color: var(--dim);
+      }
+      .smtp-chip strong { color: var(--text); display: block; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
+      .smtp-chip code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; color: var(--accent); font-weight: 700; }
+      .smtp-points { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 10px 28px; }
+      .smtp-points li { display: flex; gap: 10px; font-size: 15.5px; color: var(--dim); }
+      .smtp-points li .tick { color: var(--teal); flex: none; margin-top: 2px; }
+      .smtp-points li strong { color: var(--text); }
+
+      .final-cta { text-align: center; padding: 30px 0 60px; }
+      .final-cta h2 { font-size: clamp(28px, 5vw, 40px); margin: 0 0 18px; }
+
+      footer.site {
+        border-top: 1px solid var(--border); padding: 26px 0 40px; color: var(--dim); font-size: 14px;
+        display: flex; flex-wrap: wrap; gap: 10px 26px; align-items: center; justify-content: space-between;
+      }
+      footer.site .links { display: flex; gap: 22px; flex-wrap: wrap; }
+      footer.site a { color: var(--dim); text-decoration: none; font-weight: 600; }
+      footer.site a:hover { color: var(--accent); }
+    </style>
+      <link rel="icon" type="image/svg+xml" href="logo.svg" />
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="site">
+        <a class="wordmark serif" href="index.html"><img class="wordmark-logo" src="logo.svg" alt="" width="32" height="32" />Freemail<span class="dot">.</span></a>
+        <nav class="site" aria-label="Site">
+          <a class="navlink" href="#features">Features</a>
+          <a class="navlink" href="goals.html">Our Goals</a>
+          <a class="navlink" href="terms.html">Terms</a>
+          <a class="navlink" href="#privacy">Privacy</a>
+          <a class="signin" href="https://mail.freemail.ng/">Sign in</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="hero">
+          <h1 class="serif">Email that&rsquo;s <span class="accent">yours</span>.</h1>
+          <p class="lede">Fast, private mail with contacts, tasks and notes, on infrastructure we run ourselves. No ads, no tracking, no reading your mail.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://mail.freemail.ng/">Create your account</a>
+            <a class="btn btn-ghost" href="https://mail.freemail.ng/">Sign in</a>
+          </div>
+          <p class="fineprint">Free to start &middot; Set up in under a minute</p>
+        </div>
+
+        <section id="features">
+          <span class="cute-tag">&#10024; the good stuff</span>
+          <h2 class="section-title serif">Everything you need, <span class="squiggle">nothing you don&rsquo;t<svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><path d="M1 5 Q 12 1, 25 5 T 50 5 T 75 5 T 99 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></span></h2>
+          <p class="section-sub">One account, one sign-in, a complete little suite that stays out of your way and looks good doing it.</p>
+          <div class="grid">
+            <div class="card">
+              <div class="card-top"><div class="icon b-peach"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div><span class="pill b-peach">ping! it&rsquo;s here</span></div>
+              <h3>Mail</h3>
+              <p>Threads, search, folders, tags, scheduled send and undo send, with new mail popping in, in real time.</p>
+            </div>
+            <div class="card">
+              <div class="card-top"><div class="icon b-pink"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg></div><span class="pill b-pink">your people</span></div>
+              <h3>Contacts</h3>
+              <p>Your address book, woven into compose. Start typing a name and the address is just&hellip; there. Like magic, but tidier.</p>
+            </div>
+            <div class="card">
+              <div class="card-top"><div class="icon b-sky"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg></div><span class="pill b-sky">receipts &amp; resets</span></div>
+              <h3>Transactional SMTP</h3>
+              <p>Use your custom domain for transactional SMTP: your app or website sends its receipts, password resets and notifications through Freemail, properly signed with your domain, so they land in the inbox.</p>
+            </div>
+            <div class="card">
+              <div class="card-top"><div class="icon b-lilac"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="m3 6 1.5 1.5L7 5m-4 7 1.5 1.5L7 11m-4 7 1.5 1.5L7 17"/></svg></div><span class="pill b-lilac">ta-da! list</span></div>
+              <h3>Tasks</h3>
+              <p>Simple little to-dos with due dates and priorities, so nothing slips between messages.</p>
+            </div>
+            <div class="card">
+              <div class="card-top"><div class="icon b-butter"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v13a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M14 3v4h4M8.5 12h7M8.5 16h7"/></svg></div><span class="pill b-butter">little thoughts</span></div>
+              <h3>Notes</h3>
+              <p>Quick free-text notes, searchable, always one happy click away from your inbox.</p>
+            </div>
+            <div class="card">
+              <div class="card-top"><div class="icon b-aqua"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><span class="pill b-aqua">your apps too</span></div>
+              <h3>Use your own apps</h3>
+              <p>Full IMAP &amp; SMTP access with app passwords, so Freemail plays nicely with the mail app on your phone or desktop.</p>
+            </div>
+            <div class="card">
+              <div class="card-top"><div class="icon b-mint"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><span class="pill b-mint">locked up tight</span></div>
+              <h3>Two-factor + recovery key</h3>
+              <p>Authenticator-app two-factor sign-in, plus a recovery key that&rsquo;s yours alone if you ever lose your phone.</p>
+            </div>
+            <div class="card">
+              <div class="card-top"><div class="icon b-cream"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.9 5.7 3.9 9S14.5 18.4 12 21c-2.5-2.6-3.9-5.7-3.9-9S9.5 5.6 12 3z"/></svg></div><span class="pill b-cream">make it yours</span></div>
+              <h3>Bring your own domain</h3>
+              <p>Link a domain you own and run mailboxes, aliases and groups on it, and send from it over SMTP. We&rsquo;ll even write the DNS records for you.</p>
+            </div>
+          </div>
+        </section>
+
+        <section aria-label="Transactional email over SMTP">
+          <div class="smtp-panel">
+            <span class="cute-tag">&#128640; for your app &amp; website</span>
+            <h2 class="section-title serif">Use custom domain for transactional SMTP</h2>
+            <p class="section-sub" style="margin-bottom: 0;">Already have an app, a store or a website on your domain? Point its outgoing mail at Freemail&rsquo;s SMTP service and its transactional emails: receipts, order updates, password resets, sign-up confirmations, go out as <strong>your domain</strong>, from a mailbox you control. No separate sending service, no second account.</p>
+            <div class="smtp-grid">
+              <span class="smtp-chip"><strong>Host</strong><code>mx.freemail.ng</code></span>
+              <span class="smtp-chip"><strong>Port</strong><code>587</code></span>
+              <span class="smtp-chip"><strong>Security</strong><code>STARTTLS</code></span>
+              <span class="smtp-chip"><strong>Username</strong><code>your full address</code></span>
+              <span class="smtp-chip"><strong>Password</strong><code>an app password</code></span>
+            </div>
+            <ul class="smtp-points">
+              <li><span class="tick"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><strong>Signed as your domain</strong>: SPF, DKIM and DMARC pass for your domain, so receiving servers trust it and your receipts land in the inbox, not spam.</span></li>
+              <li><span class="tick"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><strong>Safe by default</strong>: app-password sign-in with two-factor on, and the usual Freemail send limits and abuse protection apply, keeping your domain&rsquo;s reputation clean.</span></li>
+              <li><span class="tick"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><strong>Works everywhere SMTP does</strong>: WordPress, WooCommerce, your own code, any app with an SMTP setting. If it can send SMTP, it can send as your domain.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section aria-label="How it works">
+          <h2 class="section-title serif">Up and running in three steps</h2>
+          <p class="section-sub">&nbsp;</p>
+          <div class="steps">
+            <div class="step">
+              <div class="num">1</div>
+              <h3>Claim your address</h3>
+              <p>Pick the name you want and set a password. That&rsquo;s the whole sign-up.</p>
+            </div>
+            <div class="step">
+              <div class="num">2</div>
+              <h3>Lock it down</h3>
+              <p>Turn on two-factor sign-in and save your recovery key somewhere safe.</p>
+            </div>
+            <div class="step">
+              <div class="num">3</div>
+              <h3>Send &amp; receive anywhere</h3>
+              <p>In the web app, or in your favourite mail app over IMAP &amp; SMTP. Mail between Freemail addresses is instant.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="privacy">
+          <div class="trust">
+            <h2 class="section-title serif">Private by construction</h2>
+            <p class="section-sub">Not a policy bolted on afterwards. It&rsquo;s how the service is built and run.</p>
+            <ul>
+              <li><span class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><strong>Our own infrastructure</strong>Freemail runs on servers we operate. Your mail isn&rsquo;t sitting in an ad company&rsquo;s data centre.</span></li>
+              <li><span class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><strong>Authenticated mail, enforced</strong>SPF, DKIM and DMARC are published and checked, so mail claiming to be from us can be verified, and fakes get rejected.</span></li>
+              <li><span class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><strong>No ads, no tracking</strong>There is no advertising and no third-party analytics in Freemail. This page included. View its source.</span></li>
+              <li><span class="tick"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg></span><span><strong>We don&rsquo;t read your mail</strong>Automated systems score spam and flag dangerous links; no human reads your messages, and message links are never silently rewritten.</span></li>
+            </ul>
+          </div>
+        </section>
+
+        <section aria-label="Our goals">
+          <h2 class="section-title serif">Why Freemail exists</h2>
+          <p class="section-sub">Email should belong to the person who uses it, not to an advertising company. Our goals, what is live today, what we are working towards, and what we will never do, are written down in plain language.</p>
+          <div class="cta-row" style="justify-content: flex-start;">
+            <a class="btn btn-ghost" href="goals.html">Read our goals</a>
+            <a class="btn btn-ghost" href="terms.html">Read our terms, including exactly what we collect</a>
+          </div>
+        </section>
+
+        <div class="final-cta">
+          <h2 class="serif">Your address is waiting.</h2>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://mail.freemail.ng/">Create your account</a>
+          </div>
+        </div>
+      </main>
+
+      <footer class="site">
+        <span>&copy; 2026 Freemail</span>
+        <span class="links">
+          <a href="goals.html">Our Goals</a>
+          <a href="terms.html">Terms</a>
+          <a href="privacy.html">Privacy</a>
+          <span>Report abuse: <a href="mailto:abuse@freemail.ng">abuse@freemail.ng</a></span>
+        </span>
+      </footer>
+    </div>
+  </body>
+</html>
