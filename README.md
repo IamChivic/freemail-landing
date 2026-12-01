@@ -1,9 +1,3 @@
-# Freemail landing page
-
-The static site for [freemail.ng](https://freemail.ng): private email with contacts, tasks and notes. No ads, no tracking, no reading your mail.
-
-Live app: [mail.freemail.ng](https://mail.freemail.ng)
-
 ## What is in here
 
 Plain HTML and CSS. No JavaScript, no build step, no external fonts or trackers. It works with JavaScript disabled and can be dropped onto any static host as it is.
